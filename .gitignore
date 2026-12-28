@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.env.local
+.env.*.local
+
+# Database
+*.sqlite
+*.db
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Alembic
+migrations/__pycache__/
+
+# Freebuff
+.freebuff/
+
+# Python caches and test artifacts
+.pytest_cache/
+.ruff_cache/
+
+# QA artifacts and generated reports
+qa_*/
+qa_*.json
+qa_*.py
+
+# Client generated artifacts
+client/.vite/
+client/.vitest-cache/
