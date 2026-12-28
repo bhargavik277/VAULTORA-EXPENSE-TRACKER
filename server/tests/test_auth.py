@@ -57,6 +57,12 @@ def test_register_normalizes_email_and_name(client: TestClient) -> None:
     assert body["email"] == "alice.kumar@example.com"
 
 
+def test_login_trims_whitespace_padded_email(client: TestClient) -> None:
+    register(client, email="alice@example.com")
+    body = login(client, "  ALICE@Example.com  ", "StrongPass123")
+    assert body["user"]["email"] == "alice@example.com"
+
+
 def test_register_rejects_duplicate_email_case_insensitively(client: TestClient) -> None:
     register(client, email="alice@example.com")
     response = client.post(REGISTER_URL, json=make_user(email="ALICE@EXAMPLE.COM"))

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Loader2, Trash2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 
@@ -12,6 +12,7 @@ export default function ConfirmDialog({
   onConfirm,
   onClose,
 }) {
+  const shouldReduceMotion = useReducedMotion()
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const panelRef = useRef(null)
@@ -43,9 +44,9 @@ export default function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-description"
-        initial={{ opacity: 0, scale: 0.96, y: 8 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
         className="w-full max-w-sm rounded-lg border border-border bg-surface p-6 shadow-2xl shadow-black/40"
       >
         <div className="w-10 h-10 rounded-md bg-danger/10 text-danger flex items-center justify-center">

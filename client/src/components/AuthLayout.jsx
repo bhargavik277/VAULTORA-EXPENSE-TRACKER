@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ShieldCheck, TrendingUp, Wallet } from 'lucide-react'
 
 const COPYRIGHT_YEAR = new Date().getFullYear()
@@ -33,6 +33,7 @@ function BrandMark() {
 }
 
 export default function AuthLayout({ title, subtitle, children }) {
+  const shouldReduceMotion = useReducedMotion()
   return (
     <div className="min-h-screen bg-bg text-text flex">
       <aside className="hidden lg:flex lg:w-[46%] relative overflow-hidden border-r border-border bg-surface">
@@ -43,9 +44,9 @@ export default function AuthLayout({ title, subtitle, children }) {
           <BrandMark />
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
           >
             <h2 className="text-4xl font-bold leading-tight tracking-tight">
               Your money,
@@ -77,9 +78,9 @@ export default function AuthLayout({ title, subtitle, children }) {
 
       <main className="flex-1 flex items-center justify-center px-5 py-10 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
           className="w-full max-w-md"
         >
           <div className="lg:hidden mb-8">

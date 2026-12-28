@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -51,12 +51,16 @@ const SECTIONS = [
 
 function CategoryCard({ category, section, index, onEdit, onDelete }) {
   const TypeIcon = section.icon
+  const shouldReduceMotion = useReducedMotion()
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 10 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.18) }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.2,
+        delay: shouldReduceMotion ? 0 : Math.min(index * 0.03, 0.18),
+      }}
       className={`rounded-lg border p-4 flex items-start justify-between gap-3 transition-colors ${
         category.is_default
           ? 'bg-surface border-border'
@@ -111,6 +115,7 @@ function CategoryCard({ category, section, index, onEdit, onDelete }) {
 }
 
 export default function Categories() {
+  const shouldReduceMotion = useReducedMotion()
   const [filter, setFilter] = useState('ALL')
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
@@ -306,10 +311,15 @@ export default function Categories() {
                 </div>
 
                 {items.length === 0 ? (
-                  <div className="mt-4 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-surface/60 px-5 py-10 text-center">
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
+                    className="mt-4 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-surface/60 px-5 py-10 text-center"
+                  >
                     <Tag className="w-5 h-5 text-text-muted" aria-hidden="true" />
                     <p className="text-sm text-text-muted">{section.empty}</p>
-                  </div>
+                  </motion.div>
                 ) : (
                   <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {items.map((category, index) => (

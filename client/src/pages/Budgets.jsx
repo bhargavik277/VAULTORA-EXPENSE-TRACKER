@@ -17,6 +17,7 @@ import { useEffect, useState } from 'react'
 
 import AppLayout from '../components/AppLayout'
 import BudgetFormDialog from '../components/BudgetFormDialog'
+import CountUp from '../components/CountUp'
 import ConfirmDialog from '../components/ConfirmDialog'
 import Notice from '../components/Notice'
 import { getApiErrorMessage } from '../lib/api-error'
@@ -138,7 +139,7 @@ function BudgetOverview({ summaries, shouldReduceMotion }) {
                   Total Budgeted ({summary.currency})
                 </p>
                 <p className="mt-1 text-lg font-semibold tabular-nums">
-                  {formatCurrency(summary.total_limit, summary.currency)}
+                  <CountUp value={Number(summary.total_limit)} format={(value) => formatCurrency(value, summary.currency)} />
                 </p>
               </div>
               <div className="rounded-md bg-surface-2/80 border border-border px-4 py-3">
@@ -146,7 +147,7 @@ function BudgetOverview({ summaries, shouldReduceMotion }) {
                   Total Spent ({summary.currency})
                 </p>
                 <p className="mt-1 text-lg font-semibold tabular-nums">
-                  {formatCurrency(summary.total_spent, summary.currency)}
+                  <CountUp value={Number(summary.total_spent)} format={(value) => formatCurrency(value, summary.currency)} />
                 </p>
               </div>
               <div className="rounded-md bg-surface-2/80 border border-border px-4 py-3">
@@ -158,7 +159,7 @@ function BudgetOverview({ summaries, shouldReduceMotion }) {
                     remainingNum < 0 ? 'text-danger' : 'text-success'
                   }`}
                 >
-                  {formatCurrency(summary.total_remaining, summary.currency)}
+                  <CountUp value={Number(summary.total_remaining)} format={(value) => formatCurrency(value, summary.currency)} />
                 </p>
               </div>
             </div>

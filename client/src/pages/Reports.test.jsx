@@ -113,8 +113,12 @@ describe('Reports page', () => {
     const totalsText = totalsTable ? totalsTable.textContent : ''
     expect(totalsText).toContain('INR')
     expect(totalsText).toContain('USD')
-    expect(totalsText).toContain('3,800.00')
-    expect(totalsText).toContain('-$50.00')
+    await waitFor(() => {
+      const updatedTotalsTable = screen.getByText('Report Totals').closest('section')
+      const updatedTotalsText = updatedTotalsTable ? updatedTotalsTable.textContent : ''
+      expect(updatedTotalsText).toContain('3,800.00')
+      expect(updatedTotalsText).toContain('-$50.00')
+    })
   })
 
   it('shows the empty state when there are no transactions', async () => {

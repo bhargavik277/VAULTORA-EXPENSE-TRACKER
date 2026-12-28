@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowDownLeft,
   ArrowLeftRight,
@@ -86,6 +86,7 @@ function SummarySection({ totals }) {
 }
 
 export default function Transactions() {
+  const shouldReduceMotion = useReducedMotion()
   const [typeFilter, setTypeFilter] = useState('ALL')
   const [categoryFilter, setCategoryFilter] = useState('')
   const [startDate, setStartDate] = useState('')
@@ -504,11 +505,11 @@ export default function Transactions() {
                   return (
                     <motion.tr
                       key={tx.id}
-                      initial={{ opacity: 0, y: 6 }}
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: 0.16,
-                        delay: Math.min(index * 0.025, 0.15),
+                        duration: shouldReduceMotion ? 0 : 0.16,
+                        delay: shouldReduceMotion ? 0 : Math.min(index * 0.025, 0.15),
                       }}
                       className="hover:bg-surface-2/40 transition-colors"
                     >
@@ -555,7 +556,7 @@ export default function Transactions() {
                             type="button"
                             onClick={() => setPendingDelete(tx)}
                             aria-label={`Delete transaction ${tx.description || tx.category?.name}`}
-                            className="p-1.5 rounded-md text-text-muted hover:text-danger hover:bg-danger/10 transition cursor-pointer"
+                            className="p-1.5 rounded-md text-text-muted hover:text-danger hover:bg-danger/10 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/25"
                           >
                             <Trash2 className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -576,11 +577,11 @@ export default function Transactions() {
               return (
                 <motion.article
                   key={tx.id}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.18,
-                    delay: Math.min(index * 0.03, 0.15),
+                    duration: shouldReduceMotion ? 0 : 0.18,
+                    delay: shouldReduceMotion ? 0 : Math.min(index * 0.03, 0.15),
                   }}
                   className="rounded-lg border border-border bg-surface p-4 flex items-start justify-between gap-3 shadow-sm shadow-black/20 transition-colors hover:border-text-muted/40"
                 >
@@ -629,7 +630,7 @@ export default function Transactions() {
                         type="button"
                         onClick={() => setPendingDelete(tx)}
                         aria-label={`Delete transaction ${tx.description || tx.category?.name}`}
-                        className="p-1.5 rounded-md text-text-muted hover:text-danger hover:bg-danger/10 transition cursor-pointer"
+                        className="p-1.5 rounded-md text-text-muted hover:text-danger hover:bg-danger/10 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/25"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                       </button>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDownLeft, ArrowUpRight, Loader2, Tag, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 
@@ -13,6 +13,7 @@ const TYPE_OPTIONS = [
 ]
 
 export default function CategoryFormDialog({ mode, initialValues, onClose, onSubmit }) {
+  const shouldReduceMotion = useReducedMotion()
   const isEdit = mode === 'edit'
   const [values, setValues] = useState({
     name: initialValues?.name ?? '',
@@ -66,9 +67,9 @@ export default function CategoryFormDialog({ mode, initialValues, onClose, onSub
         aria-modal="true"
         aria-labelledby="category-dialog-title"
         aria-describedby="category-dialog-description"
-        initial={{ opacity: 0, scale: 0.96, y: 8 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
         className="w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto rounded-lg border border-border bg-surface p-6 shadow-2xl shadow-black/40"
       >
         <div className="flex items-start justify-between gap-4">
@@ -96,7 +97,7 @@ export default function CategoryFormDialog({ mode, initialValues, onClose, onSub
         <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
           {serverError && (
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               role="alert"
               className="rounded-md border border-danger/40 bg-danger/10 px-3.5 py-2.5 text-sm text-danger"

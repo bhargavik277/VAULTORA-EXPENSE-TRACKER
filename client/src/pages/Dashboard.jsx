@@ -10,7 +10,7 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   Area,
   AreaChart,
@@ -27,6 +27,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import AppLayout from '../components/AppLayout'
+import CountUp from '../components/CountUp'
 import { useAuth } from '../hooks/useAuth'
 import { formatCurrency, formatDate } from '../lib/format'
 import { getApiErrorMessage } from '../lib/api-error'
@@ -86,6 +87,7 @@ function presetRange(preset, customStart, customEnd) {
 export default function Dashboard() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const shouldReduceMotion = useReducedMotion()
   const [preset, setPreset] = useState('thisMonth')
   const [customStart, setCustomStart] = useState('')
   const [customEnd, setCustomEnd] = useState('')
@@ -258,44 +260,45 @@ export default function Dashboard() {
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-lg border border-border bg-gradient-to-br from-surface to-surface-2/60 p-5"
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
+                  className="rounded-lg border border-border bg-gradient-to-br from-surface to-surface-2/60 p-5 transition-shadow hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs uppercase tracking-wide text-text-muted">Total Income</span>
                     <TrendingUp className="w-4 h-4 text-success" aria-hidden="true" />
                   </div>
                   <p className="mt-2 text-2xl font-bold tabular-nums text-success">
-                    {formatCurrency(t.income, t.currency)}
+                    <CountUp value={Number(t.income)} format={(value) => formatCurrency(value, t.currency)} />
                   </p>
                 </motion.div>
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 }}
-                  className="rounded-lg border border-border bg-gradient-to-br from-surface to-surface-2/60 p-5"
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.18, delay: shouldReduceMotion ? 0 : 0.05, ease: 'easeOut' }}
+                  className="rounded-lg border border-border bg-gradient-to-br from-surface to-surface-2/60 p-5 transition-shadow hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs uppercase tracking-wide text-text-muted">Total Expenses</span>
                     <TrendingDown className="w-4 h-4 text-danger" aria-hidden="true" />
                   </div>
                   <p className="mt-2 text-2xl font-bold tabular-nums text-danger">
-                    {formatCurrency(t.expenses, t.currency)}
+                    <CountUp value={Number(t.expenses)} format={(value) => formatCurrency(value, t.currency)} />
                   </p>
                 </motion.div>
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
-                  className="rounded-lg border border-border bg-gradient-to-br from-surface to-surface-2/60 p-5"
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.18, delay: shouldReduceMotion ? 0 : 0.1, ease: 'easeOut' }}
+                  className="rounded-lg border border-border bg-gradient-to-br from-surface to-surface-2/60 p-5 transition-shadow hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs uppercase tracking-wide text-text-muted">Net Balance</span>
                     <Wallet className="w-4 h-4 text-primary" aria-hidden="true" />
                   </div>
                   <p className={`mt-2 text-2xl font-bold tabular-nums ${Number(t.net) >= 0 ? 'text-success' : 'text-danger'}`}>
-                    {formatCurrency(t.net, t.currency)}
+                    <CountUp value={Number(t.net)} format={(value) => formatCurrency(value, t.currency)} />
                   </p>
                 </motion.div>
               </div>

@@ -27,6 +27,7 @@ import AppLayout from '../components/AppLayout'
 import { getApiErrorMessage } from '../lib/api-error'
 import { CHART_COLORS, CHART_TOOLTIP_STYLE } from '../lib/chart-theme'
 import { formatCurrency, formatDate } from '../lib/format'
+import CountUp from '../components/CountUp'
 import { categoryRows } from '../lib/report-rows'
 import {
   exportReport,
@@ -621,13 +622,13 @@ export default function Reports() {
                         <tr key={item.currency} className="border-t border-border/80">
                           <td className="py-2 pr-3 font-medium">{item.currency}</td>
                           <td className="py-2 pr-3 text-right tabular-nums">
-                            {formatCurrency(item.income, item.currency)}
+                            <CountUp value={Number(item.income)} format={(value) => formatCurrency(value, item.currency)} />
                           </td>
                           <td className="py-2 pr-3 text-right tabular-nums">
-                            {formatCurrency(item.expenses, item.currency)}
+                            <CountUp value={Number(item.expenses)} format={(value) => formatCurrency(value, item.currency)} />
                           </td>
                           <td className="py-2 text-right tabular-nums">
-                            {formatCurrency(item.net, item.currency)}
+                            <CountUp value={Number(item.net)} format={(value) => formatCurrency(value, item.currency)} />
                           </td>
                         </tr>
                       ))}

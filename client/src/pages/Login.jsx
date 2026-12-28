@@ -41,7 +41,7 @@ export default function Login() {
 
     setSubmitting(true)
     try {
-      await login(values.email, values.password)
+      await login(values.email.trim().toLowerCase(), values.password)
       navigate(from, { replace: true })
     } catch (error) {
       setServerError(
