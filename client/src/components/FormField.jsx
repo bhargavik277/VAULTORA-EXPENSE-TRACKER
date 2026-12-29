@@ -20,13 +20,13 @@ export default function FormField({
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-text mb-1.5">
+      <label htmlFor={id} className="block text-sm font-medium text-text mb-2 tracking-tight">
         {label}
       </label>
       <div className="relative">
         {Icon && (
           <Icon
-            className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
         )}
@@ -42,17 +42,16 @@ export default function FormField({
           data-dialog-autofocus={autoFocus ? '' : undefined}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={`w-full bg-surface-2 border rounded-md py-2.5 text-sm text-text placeholder:text-text-muted/60 transition focus:outline-none focus:ring-2 ${
-            error
-              ? 'border-danger focus:border-danger focus:ring-danger/20'
-              : 'border-border focus:border-primary focus:ring-primary/25'
-          } ${Icon ? 'pl-10' : 'pl-3.5'} ${showToggle ? 'pr-10' : 'pr-3.5'}`}
+          className={`w-full bg-surface-2/60 border rounded-xl py-3 text-sm text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:bg-surface-2 ${error
+            ? 'border-danger focus:border-danger focus:ring-danger/25'
+            : 'border-border focus:border-primary focus:ring-primary/30'
+          } ${Icon ? 'pl-11' : 'pl-4'} ${showToggle ? 'pr-11' : 'pr-4'}`}
         />
         {showToggle && (
           <button
             type="button"
             onClick={onToggleReveal}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text p-1 rounded-sm transition cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text p-1.5 rounded-md transition cursor-pointer"
             aria-label={revealed ? 'Hide password' : 'Show password'}
           >
             {revealed ? (
@@ -64,7 +63,7 @@ export default function FormField({
         )}
       </div>
       {error && (
-        <p id={errorId} className="text-xs text-danger mt-1.5" role="alert">
+        <p id={errorId} className="text-xs text-danger mt-2" role="alert">
           {error}
         </p>
       )}

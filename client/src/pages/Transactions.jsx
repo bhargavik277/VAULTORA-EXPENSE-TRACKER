@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowDownLeft,
   ArrowLeftRight,
@@ -15,7 +15,6 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import AppLayout from '../components/AppLayout'
 import ConfirmDialog from '../components/ConfirmDialog'
 import Notice from '../components/Notice'
 import TransactionFormDialog from '../components/TransactionFormDialog'
@@ -48,7 +47,7 @@ function SummarySection({ totals }) {
         return (
           <div
             key={item.currency}
-            className="grid gap-3 sm:grid-cols-3 rounded-lg border border-border bg-surface p-4"
+            className="grid gap-3 sm:grid-cols-3 rounded-xl border border-border bg-surface p-5"
           >
             <div className="rounded-md bg-surface-2 border border-border px-4 py-3">
               <p className="text-xs uppercase tracking-wide text-text-muted">
@@ -267,36 +266,38 @@ export default function Transactions() {
   const endItem = offset + transactions.length
 
   return (
-    <AppLayout>
+    <>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Transactions</h1>
+          <h1 className="font-display text-4xl font-semibold tracking-tight">Transactions</h1>
           <p className="text-sm sm:text-base text-text-muted mt-1.5 max-w-xl">
             Track your expenses and income with exact financial precision, category
             organization, and date-range summaries.
           </p>
         </div>
-        <button
+        <motion.button
           type="button"
+          whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
           onClick={openCreateDialog}
-          className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm rounded-md px-4 py-2.5 transition shadow-lg shadow-primary/20 cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm rounded-md px-4 py-2.5 transition cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
           Add transaction
-        </button>
+        </motion.button>
       </div>
 
       {!loading && !loadError && <SummarySection totals={summaryTotals} />}
 
       <section
         aria-label="Filter transactions"
-        className="mt-6 rounded-lg border border-border bg-surface p-4 space-y-3"
+        className="mt-6 rounded-xl border border-border bg-surface p-5 space-y-3"
       >
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="Filter transactions by type"
-            className="inline-flex rounded-md border border-border bg-surface-2 p-1 gap-1 self-start"
+            className="inline-flex rounded-xl border border-border bg-surface-2 p-1 gap-1 self-start"
           >
             {TYPE_FILTERS.map((option) => {
               const active = typeFilter === option.value
@@ -406,7 +407,7 @@ export default function Transactions() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-2 px-3 py-2 text-xs font-medium text-text-muted hover:text-text hover:border-text-muted/60 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-2 px-3 py-2 text-xs font-medium text-text-muted hover:text-text hover:border-text-muted/60 transition cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
                 Clear filters
@@ -416,12 +417,14 @@ export default function Transactions() {
         </div>
       </section>
 
-      {notice && <Notice className="mt-5">{notice}</Notice>}
+      <AnimatePresence>
+        {notice && <Notice key="notice" className="mt-5">{notice}</Notice>}
+      </AnimatePresence>
 
       {loading && (
         <div
           role="status"
-          className="mt-6 flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-surface py-16 text-text-muted"
+          className="mt-6 flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface py-16 text-text-muted"
         >
           <Loader2 className="w-6 h-6 animate-spin text-primary" aria-hidden="true" />
           <p className="text-sm">Loading transactions…</p>
@@ -437,7 +440,7 @@ export default function Transactions() {
           <button
             type="button"
             onClick={() => setRefreshKey((key) => key + 1)}
-            className="mt-4 inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             Try again
@@ -451,7 +454,7 @@ export default function Transactions() {
             <ArrowLeftRight className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-base font-semibold">
+            <h2 className="font-display text-lg font-semibold">
               {hasActiveFilters
                 ? 'No matching transactions'
                 : 'No transactions yet'}
@@ -466,7 +469,7 @@ export default function Transactions() {
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-1 rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer"
+              className="mt-1 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer"
             >
               Clear filters
             </button>
@@ -486,7 +489,7 @@ export default function Transactions() {
       {!loading && !loadError && transactions.length > 0 && (
         <>
           {/* Desktop table */}
-          <div className="mt-6 hidden lg:block overflow-hidden rounded-lg border border-border bg-surface">
+          <div className="mt-6 hidden lg:block overflow-hidden rounded-xl border border-border bg-surface">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-border bg-surface-2/60 text-xs uppercase tracking-wide text-text-muted">
@@ -583,7 +586,7 @@ export default function Transactions() {
                     duration: shouldReduceMotion ? 0 : 0.18,
                     delay: shouldReduceMotion ? 0 : Math.min(index * 0.03, 0.15),
                   }}
-                  className="rounded-lg border border-border bg-surface p-4 flex items-start justify-between gap-3 shadow-sm shadow-black/20 transition-colors hover:border-text-muted/40"
+                  className="rounded-xl border border-border bg-surface p-5 flex items-start justify-between gap-3 transition-colors hover:border-text-muted/40"
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <div
@@ -652,7 +655,7 @@ export default function Transactions() {
                 type="button"
                 onClick={() => setOffset((prev) => Math.max(0, prev - PAGE_SIZE))}
                 disabled={offset === 0}
-                className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1 rounded-xl border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 Previous
@@ -661,7 +664,7 @@ export default function Transactions() {
                 type="button"
                 onClick={() => setOffset((prev) => prev + PAGE_SIZE)}
                 disabled={!hasMore}
-                className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1 rounded-xl border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Next
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -671,28 +674,34 @@ export default function Transactions() {
         </>
       )}
 
-      {dialog && (
-        <TransactionFormDialog
-          mode={dialog.mode}
-          initialValues={dialog.initialValues}
-          categories={categories}
-          onClose={() => setDialog(null)}
-          onSubmit={handleSave}
-        />
-      )}
+      <AnimatePresence>
+        {dialog && (
+          <TransactionFormDialog
+            key="transaction-dialog"
+            mode={dialog.mode}
+            initialValues={dialog.initialValues}
+            categories={categories}
+            onClose={() => setDialog(null)}
+            onSubmit={handleSave}
+          />
+        )}
+      </AnimatePresence>
 
-      {pendingDelete && (
-        <ConfirmDialog
-          title="Delete transaction?"
-          description={`Remove this ${pendingDelete.type.toLowerCase()} of ${formatCurrency(
-            pendingDelete.amount,
-            pendingDelete.currency
-          )}? This action cannot be undone.`}
-          confirmLabel="Delete transaction"
-          onConfirm={handleDelete}
-          onClose={() => setPendingDelete(null)}
-        />
-      )}
-    </AppLayout>
+      <AnimatePresence>
+        {pendingDelete && (
+          <ConfirmDialog
+            key="delete-transaction"
+            title="Delete transaction?"
+            description={`Remove this ${pendingDelete.type.toLowerCase()} of ${formatCurrency(
+              pendingDelete.amount,
+              pendingDelete.currency
+            )}? This action cannot be undone.`}
+            confirmLabel="Delete transaction"
+            onConfirm={handleDelete}
+            onClose={() => setPendingDelete(null)}
+          />
+        )}
+      </AnimatePresence>
+    </>
   )
 }

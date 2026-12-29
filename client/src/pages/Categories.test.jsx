@@ -333,7 +333,9 @@ describe('Categories page', () => {
     await waitFor(() =>
       expect(screen.queryByText('Coffee')).not.toBeInTheDocument()
     )
-    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    )
   })
 
   it('shows the server error when deletion fails', async () => {

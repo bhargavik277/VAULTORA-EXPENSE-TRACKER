@@ -231,7 +231,7 @@ describe('Budgets page', () => {
     expect(screen.getByText('Over Budget')).toBeInTheDocument()
     expect(screen.getByText('INR Overview')).toBeInTheDocument()
     expect(screen.getByText('USD Overview')).toBeInTheDocument()
-    expect(screen.getByText('1 over budget')).toBeInTheDocument()
+    expect(screen.getByText('1 Over Budget')).toBeInTheDocument()
     expect(screen.getByRole('progressbar', { name: 'Food & Dining budget usage' })).toHaveAttribute(
       'aria-valuenow',
       '85'

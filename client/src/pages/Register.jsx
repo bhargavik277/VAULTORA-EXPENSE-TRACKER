@@ -1,4 +1,5 @@
 import { ArrowRight, Loader2, Lock, Mail, User } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
@@ -114,10 +115,11 @@ export default function Register() {
           error={errors.confirmPassword}
         />
 
-        <button
+        <motion.button
           type="submit"
           disabled={submitting}
-          className="w-full bg-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm rounded-md py-2.5 flex items-center justify-center gap-2 transition shadow-lg shadow-primary/20 cursor-pointer"
+          whileTap={{ scale: 0.98 }}
+          className="w-full bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm rounded-xl py-3 flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer"
         >
           {submitting ? (
             <>
@@ -130,7 +132,7 @@ export default function Register() {
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </>
           )}
-        </button>
+        </motion.button>
       </form>
 
       <p className="text-sm text-text-muted text-center mt-6">

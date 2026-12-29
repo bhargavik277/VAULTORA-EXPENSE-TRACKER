@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   AlertOctagon,
   AlertTriangle,
@@ -15,7 +15,6 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import AppLayout from '../components/AppLayout'
 import BudgetFormDialog from '../components/BudgetFormDialog'
 import CountUp from '../components/CountUp'
 import ConfirmDialog from '../components/ConfirmDialog'
@@ -69,7 +68,7 @@ const STATUS_META = {
 function BudgetSkeletons() {
   return (
     <div role="status" aria-label="Loading budgets" className="mt-6 space-y-6">
-      <div className="grid gap-3 sm:grid-cols-3 rounded-lg border border-border bg-surface p-4 animate-pulse">
+      <div className="grid gap-3 sm:grid-cols-3 rounded-xl border border-border bg-surface p-5 animate-pulse">
         {[1, 2, 3].map((item) => (
           <div
             key={item}
@@ -81,7 +80,7 @@ function BudgetSkeletons() {
         {[1, 2, 3].map((item) => (
           <div
             key={item}
-            className="h-52 rounded-lg border border-border bg-surface p-5 animate-pulse space-y-4"
+            className="h-52 rounded-xl border border-border bg-surface p-6 animate-pulse space-y-4"
           >
             <div className="h-5 w-1/2 rounded bg-surface-2" />
             <div className="h-3 w-full rounded bg-surface-2" />
@@ -113,7 +112,7 @@ function BudgetOverview({ summaries, shouldReduceMotion }) {
         return (
           <div
             key={summary.currency}
-            className="rounded-lg border border-border bg-gradient-to-br from-surface via-surface to-surface-2/80 p-5 shadow-sm"
+            className="rounded-xl border border-border bg-surface p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2">
@@ -128,7 +127,7 @@ function BudgetOverview({ summaries, shouldReduceMotion }) {
               {summary.over_budget_count > 0 && (
                 <span className="inline-flex items-center gap-1 rounded-full border border-danger/40 bg-danger/10 px-2.5 py-0.5 text-xs font-medium text-danger">
                   <AlertOctagon className="w-3 h-3" aria-hidden="true" />
-                  {summary.over_budget_count} over budget
+                  {summary.over_budget_count} Over Budget
                 </span>
               )}
             </div>
@@ -202,7 +201,7 @@ function BudgetCard({ budget, index, shouldReduceMotion, onEdit, onDelete }) {
         duration: shouldReduceMotion ? 0 : 0.2,
         delay: shouldReduceMotion ? 0 : Math.min(index * 0.04, 0.2),
       }}
-      className={`rounded-lg border p-5 flex flex-col justify-between gap-4 bg-gradient-to-br from-surface to-surface-2/60 transition-colors ${
+      className={`rounded-lg border p-5 flex flex-col justify-between gap-4 bg-surface transition-colors ${
         budget.is_over_budget
           ? 'border-danger/45 hover:border-danger/70'
           : 'border-border hover:border-primary/50'
@@ -218,12 +217,16 @@ function BudgetCard({ budget, index, shouldReduceMotion, onEdit, onDelete }) {
               <h3 className="text-sm font-semibold truncate">
                 {budget.category?.name}
               </h3>
-              <span
+              <motion.span
+                key={budget.status}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: -2 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className={`mt-1.5 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${meta.badgeClass}`}
               >
                 <StatusIcon className="w-3 h-3" aria-hidden="true" />
                 {meta.label}
-              </span>
+              </motion.span>
             </div>
           </div>
 
@@ -437,29 +440,31 @@ export default function Budgets() {
   const monthLabel = MONTH_NAMES[month - 1]
 
   return (
-    <AppLayout>
+    <>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Budgets</h1>
+          <h1 className="font-display text-4xl font-semibold tracking-tight">Budgets</h1>
           <p className="text-sm sm:text-base text-text-muted mt-1.5 max-w-xl">
             Set monthly spending limits per expense category and track real-time
             progress from your recorded expenses.
           </p>
         </div>
-        <button
+        <motion.button
           type="button"
+          whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
           onClick={openCreateDialog}
-          className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm rounded-md px-4 py-2.5 transition shadow-lg shadow-primary/20 cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm rounded-md px-4 py-2.5 transition cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
           Add budget
-        </button>
+        </motion.button>
       </div>
 
       {/* Month / Year selector */}
       <section
         aria-label="Select budget period"
-        className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5"
+        className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3.5"
       >
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-primary" aria-hidden="true" />
@@ -473,7 +478,7 @@ export default function Budgets() {
             type="button"
             onClick={() => shiftMonth(-1)}
             aria-label="Previous month"
-            className="p-2 rounded-md border border-border bg-surface-2 text-text-muted hover:text-text hover:border-text-muted/60 transition cursor-pointer"
+            className="p-2 rounded-xl border border-border bg-surface-2 text-text-muted hover:text-text hover:border-text-muted/60 transition cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -508,14 +513,16 @@ export default function Budgets() {
             type="button"
             onClick={() => shiftMonth(1)}
             aria-label="Next month"
-            className="p-2 rounded-md border border-border bg-surface-2 text-text-muted hover:text-text hover:border-text-muted/60 transition cursor-pointer"
+            className="p-2 rounded-xl border border-border bg-surface-2 text-text-muted hover:text-text hover:border-text-muted/60 transition cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </section>
 
-      {notice && <Notice className="mt-5">{notice}</Notice>}
+      <AnimatePresence>
+        {notice && <Notice key="notice" className="mt-5">{notice}</Notice>}
+      </AnimatePresence>
 
       {loading && <BudgetSkeletons />}
 
@@ -528,7 +535,7 @@ export default function Budgets() {
           <button
             type="button"
             onClick={() => setRefreshKey((key) => key + 1)}
-            className="mt-4 inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             Try again
@@ -542,7 +549,7 @@ export default function Budgets() {
             <PiggyBank className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-base font-semibold">
+            <h2 className="font-display text-lg font-semibold">
               No budgets for {monthLabel} {year}
             </h2>
             <p className="text-sm text-text-muted mt-1 max-w-sm">
@@ -582,28 +589,34 @@ export default function Budgets() {
         </>
       )}
 
-      {dialog && (
-        <BudgetFormDialog
-          mode={dialog.mode}
-          initialValues={dialog.initialValues}
-          categories={categories}
-          onClose={() => setDialog(null)}
-          onSubmit={handleSave}
-        />
-      )}
+      <AnimatePresence>
+        {dialog && (
+          <BudgetFormDialog
+            key="budget-dialog"
+            mode={dialog.mode}
+            initialValues={dialog.initialValues}
+            categories={categories}
+            onClose={() => setDialog(null)}
+            onSubmit={handleSave}
+          />
+        )}
+      </AnimatePresence>
 
-      {pendingDelete && (
-        <ConfirmDialog
-          title={`Delete ${pendingDelete.category?.name} budget?`}
-          description={`Remove the ${MONTH_NAMES[pendingDelete.month - 1]} ${pendingDelete.year} budget of ${formatCurrency(
-            pendingDelete.amount_limit,
-            pendingDelete.currency
-          )}? Your transactions will not be affected.`}
-          confirmLabel="Delete budget"
-          onConfirm={handleDelete}
-          onClose={() => setPendingDelete(null)}
-        />
-      )}
-    </AppLayout>
+      <AnimatePresence>
+        {pendingDelete && (
+          <ConfirmDialog
+            key="delete-budget"
+            title={`Delete ${pendingDelete.category?.name} budget?`}
+            description={`Remove the ${MONTH_NAMES[pendingDelete.month - 1]} ${pendingDelete.year} budget of ${formatCurrency(
+              pendingDelete.amount_limit,
+              pendingDelete.currency
+            )}? Your transactions will not be affected.`}
+            confirmLabel="Delete budget"
+            onConfirm={handleDelete}
+            onClose={() => setPendingDelete(null)}
+          />
+        )}
+      </AnimatePresence>
+    </>
   )
 }

@@ -3,6 +3,7 @@ import { Loader2 } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
+import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
 import { AuthProvider } from './contexts/AuthContext'
 import Login from './pages/Login'
@@ -40,26 +41,28 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route element={<ProtectedRoute />}>
-              <Route
-                path="/"
-                element={lazyPage(<Dashboard />, 'Loading dashboard…')}
-              />
-              <Route
-                path="/transactions"
-                element={lazyPage(<Transactions />, 'Loading transactions…')}
-              />
-              <Route
-                path="/budgets"
-                element={lazyPage(<Budgets />, 'Loading budgets…')}
-              />
-              <Route
-                path="/reports"
-                element={lazyPage(<Reports />, 'Loading reports…')}
-              />
-              <Route
-                path="/categories"
-                element={lazyPage(<Categories />, 'Loading categories…')}
-              />
+              <Route element={<AppLayout />}>
+                <Route
+                  index
+                  element={lazyPage(<Dashboard />, 'Loading dashboard…')}
+                />
+                <Route
+                  path="transactions"
+                  element={lazyPage(<Transactions />, 'Loading transactions…')}
+                />
+                <Route
+                  path="budgets"
+                  element={lazyPage(<Budgets />, 'Loading budgets…')}
+                />
+                <Route
+                  path="reports"
+                  element={lazyPage(<Reports />, 'Loading reports…')}
+                />
+                <Route
+                  path="categories"
+                  element={lazyPage(<Categories />, 'Loading categories…')}
+                />
+              </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

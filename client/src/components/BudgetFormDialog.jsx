@@ -86,8 +86,12 @@ export default function BudgetFormDialog({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-text/30 backdrop-blur-sm p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.15, ease: 'easeOut' }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !submitting) onClose()
       }}
@@ -100,8 +104,9 @@ export default function BudgetFormDialog({
         aria-describedby="budget-dialog-description"
         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 8 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
-        className="w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto rounded-lg border border-border bg-surface p-6 shadow-2xl shadow-black/40"
+        className="w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-border bg-surface p-6 shadow-md"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -296,7 +301,7 @@ export default function BudgetFormDialog({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary hover:bg-primary-hover px-4 py-2.5 text-sm font-semibold text-white transition shadow-lg shadow-primary/20 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary-hover px-4 py-2.5 text-sm font-semibold text-white transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <>
@@ -312,6 +317,6 @@ export default function BudgetFormDialog({
           </div>
         </form>
       </motion.div>
-    </div>
+    </motion.div>
   )
 }

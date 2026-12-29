@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -12,7 +12,6 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import AppLayout from '../components/AppLayout'
 import CategoryFormDialog from '../components/CategoryFormDialog'
 import ConfirmDialog from '../components/ConfirmDialog'
 import Notice from '../components/Notice'
@@ -37,7 +36,7 @@ const SECTIONS = [
     subtitle: 'Buckets for the money you spend.',
     empty: 'No expense categories yet.',
     icon: ArrowDownLeft,
-    iconClass: 'bg-primary-soft text-primary',
+    iconClass: 'bg-danger/10 text-danger',
   },
   {
     key: 'INCOME',
@@ -55,35 +54,35 @@ function CategoryCard({ category, section, index, onEdit, onDelete }) {
 
   return (
     <motion.article
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: shouldReduceMotion ? 0 : 0.2,
-        delay: shouldReduceMotion ? 0 : Math.min(index * 0.03, 0.18),
+        duration: shouldReduceMotion ? 0 : 0.18,
+        delay: shouldReduceMotion ? 0 : Math.min(index * 0.02, 0.12),
       }}
-      className={`rounded-lg border p-4 flex items-start justify-between gap-3 transition-colors ${
+      className={`rounded-md border p-3 flex items-center justify-between gap-2 transition-colors ${
         category.is_default
           ? 'bg-surface border-border'
-          : 'bg-surface border-primary/35 hover:border-primary/60'
+          : 'bg-surface border-border hover:border-primary/50'
       }`}
     >
-      <div className="flex items-start gap-3 min-w-0">
+      <div className="flex items-center gap-2.5 min-w-0">
         <div
-          className={`w-9 h-9 shrink-0 rounded-md flex items-center justify-center ${section.iconClass}`}
+          className={`w-8 h-8 shrink-0 rounded-md flex items-center justify-center ${section.iconClass}`}
         >
           <TypeIcon className="w-4 h-4" aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <h3 className="text-sm font-semibold break-words">{category.name}</h3>
+          <h3 className="text-sm font-medium truncate">{category.name}</h3>
           <span
-            className={`mt-2 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+            className={`mt-1 inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-medium ${
               category.is_default
                 ? 'border-border bg-surface-2 text-text-muted'
                 : 'border-primary/30 bg-primary-soft text-primary'
             }`}
           >
             {category.is_default && (
-              <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+              <ShieldCheck className="w-2.5 h-2.5" aria-hidden="true" />
             )}
             {category.is_default ? 'Default' : 'Custom'}
           </span>
@@ -91,22 +90,22 @@ function CategoryCard({ category, section, index, onEdit, onDelete }) {
       </div>
 
       {!category.is_default && (
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-0.5 shrink-0">
           <button
             type="button"
             onClick={() => onEdit(category)}
             aria-label={`Edit ${category.name}`}
-            className="p-2 rounded-md text-text-muted hover:text-text hover:bg-surface-2 transition cursor-pointer"
+            className="p-1.5 rounded-md text-text-muted hover:text-text hover:bg-surface-2 transition cursor-pointer"
           >
-            <Pencil className="w-4 h-4" aria-hidden="true" />
+            <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => onDelete(category)}
             aria-label={`Delete ${category.name}`}
-            className="p-2 rounded-md text-text-muted hover:text-danger hover:bg-danger/10 transition cursor-pointer"
+            className="p-1.5 rounded-md text-text-muted hover:text-danger hover:bg-danger/10 transition cursor-pointer"
           >
-            <Trash2 className="w-4 h-4" aria-hidden="true" />
+            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       )}
@@ -198,30 +197,31 @@ export default function Categories() {
   }
 
   return (
-    <AppLayout>
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+    <>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Categories</h1>
-          <p className="text-sm sm:text-base text-text-muted mt-1.5 max-w-xl">
-            Organize your spending and income with clear categories. Default categories
-            keep things simple, and custom ones make Vaultora yours.
+          <h1 className="font-display text-4xl font-semibold tracking-tight">Categories</h1>
+          <p className="text-sm text-text-muted mt-1 max-w-xl">
+            Organize your spending and income with clear categories.
           </p>
         </div>
-        <button
+        <motion.button
           type="button"
+          whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
           onClick={openCreateDialog}
-          className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm rounded-md px-4 py-2.5 transition shadow-lg shadow-primary/20 cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm rounded-md px-4 py-2 transition cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
           Add category
-        </button>
+        </motion.button>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div
           role="group"
           aria-label="Filter categories by type"
-          className="inline-flex rounded-md border border-border bg-surface p-1 gap-1"
+          className="inline-flex rounded-lg border border-border bg-surface p-0.5 gap-0.5"
         >
           {FILTERS.map((option) => {
             const active = filter === option.value
@@ -233,7 +233,7 @@ export default function Categories() {
                 onClick={() => setFilter(option.value)}
                 className={`rounded-sm px-3 py-1.5 text-sm font-medium transition cursor-pointer ${
                   active
-                    ? 'bg-primary text-white shadow-sm'
+                    ? 'bg-primary text-white'
                     : 'text-text-muted hover:text-text hover:bg-surface-2'
                 }`}
               >
@@ -249,14 +249,16 @@ export default function Categories() {
         )}
       </div>
 
-      {notice && <Notice className="mt-5">{notice}</Notice>}
+      <AnimatePresence>
+        {notice && <Notice key="notice" className="mt-4">{notice}</Notice>}
+      </AnimatePresence>
 
       {loading && (
         <div
           role="status"
-          className="mt-8 flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-surface py-16 text-text-muted"
+          className="mt-6 flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-surface py-12 text-text-muted"
         >
-          <Loader2 className="w-6 h-6 animate-spin text-primary" aria-hidden="true" />
+          <Loader2 className="w-5 h-5 animate-spin text-primary" aria-hidden="true" />
           <p className="text-sm">Loading categories…</p>
         </div>
       )}
@@ -264,7 +266,7 @@ export default function Categories() {
       {!loading && loadError && (
         <div
           role="alert"
-          className="mt-8 rounded-lg border border-danger/40 bg-danger/10 p-6 text-center"
+          className="mt-6 rounded-lg border border-danger/40 bg-danger/10 p-6 text-center"
         >
           <p className="text-sm text-danger">{loadError}</p>
           <button
@@ -279,7 +281,7 @@ export default function Categories() {
       )}
 
       {!loading && !loadError && (
-        <div className="mt-6 space-y-8">
+        <div className="mt-4 space-y-6">
           {visibleSections.map((section) => {
             const items = categories.filter(
               (category) => category.type === section.key
@@ -290,16 +292,16 @@ export default function Categories() {
                 key={section.key}
                 aria-labelledby={`section-${section.key}`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5">
                   <div
-                    className={`w-8 h-8 rounded-md flex items-center justify-center ${section.iconClass}`}
+                    className={`w-7 h-7 rounded-md flex items-center justify-center ${section.iconClass}`}
                   >
-                    <SectionIcon className="w-4 h-4" aria-hidden="true" />
+                    <SectionIcon className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
                   <div>
                     <h2
                       id={`section-${section.key}`}
-                      className="text-lg font-semibold tracking-tight flex items-center gap-2"
+                      className="text-base font-semibold tracking-tight flex items-center gap-2"
                     >
                       {section.title}
                       <span className="rounded-full border border-border bg-surface px-2 py-0.5 text-xs font-medium text-text-muted">
@@ -315,13 +317,13 @@ export default function Categories() {
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
-                    className="mt-4 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-surface/60 px-5 py-10 text-center"
+                    className="mt-3 flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-surface/60 px-5 py-8 text-center"
                   >
-                    <Tag className="w-5 h-5 text-text-muted" aria-hidden="true" />
+                    <Tag className="w-4 h-4 text-text-muted" aria-hidden="true" />
                     <p className="text-sm text-text-muted">{section.empty}</p>
                   </motion.div>
                 ) : (
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {items.map((category, index) => (
                       <CategoryCard
                         key={category.id}
@@ -340,24 +342,30 @@ export default function Categories() {
         </div>
       )}
 
-      {dialog && (
-        <CategoryFormDialog
-          mode={dialog.mode}
-          initialValues={dialog.initialValues}
-          onClose={() => setDialog(null)}
-          onSubmit={handleSave}
-        />
-      )}
+      <AnimatePresence>
+        {dialog && (
+          <CategoryFormDialog
+            key="category-dialog"
+            mode={dialog.mode}
+            initialValues={dialog.initialValues}
+            onClose={() => setDialog(null)}
+            onSubmit={handleSave}
+          />
+        )}
+      </AnimatePresence>
 
-      {pendingDelete && (
-        <ConfirmDialog
-          title={`Delete "${pendingDelete.name}"?`}
-          description="This category will be removed permanently. This action cannot be undone."
-          confirmLabel="Delete category"
-          onConfirm={handleDelete}
-          onClose={() => setPendingDelete(null)}
-        />
-      )}
-    </AppLayout>
+      <AnimatePresence>
+        {pendingDelete && (
+          <ConfirmDialog
+            key="delete-category"
+            title={`Delete "${pendingDelete.name}"?`}
+            description="This category will be removed permanently. This action cannot be undone."
+            confirmLabel="Delete category"
+            onConfirm={handleDelete}
+            onClose={() => setPendingDelete(null)}
+          />
+        )}
+      </AnimatePresence>
+    </>
   )
 }

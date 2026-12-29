@@ -1,6 +1,8 @@
 import { motion, useMotionValue, useTransform, animate, useReducedMotion } from 'framer-motion'
 import { useEffect } from 'react'
 
+import { EASE_OUT } from '../lib/motion'
+
 export default function CountUp({ value, format = (v) => String(v), className = '', duration = 0.7 }) {
   const shouldReduceMotion = useReducedMotion()
   const numericValue = Number(value)
@@ -13,7 +15,7 @@ export default function CountUp({ value, format = (v) => String(v), className = 
       count.set(safeValue)
       return
     }
-    const controls = animate(count, safeValue, { duration, ease: 'easeOut' })
+    const controls = animate(count, safeValue, { duration, ease: EASE_OUT })
     return () => controls.stop()
   }, [count, safeValue, shouldReduceMotion, duration])
 

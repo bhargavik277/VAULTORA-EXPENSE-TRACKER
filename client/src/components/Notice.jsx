@@ -21,9 +21,10 @@ export default function Notice({ tone = 'success', children, className = '' }) {
     <motion.div
       initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
+      exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`flex items-center gap-2 rounded-md border px-3.5 py-2.5 text-sm ${meta.className} ${className}`}
+      className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm ${meta.className} ${className}`}
     >
       <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span className="min-w-0 break-words">{children}</span>

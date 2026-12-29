@@ -7,7 +7,7 @@ import {
   RotateCcw,
   TrendingUp,
 } from 'lucide-react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import {
   Bar,
@@ -23,9 +23,8 @@ import {
   YAxis,
 } from 'recharts'
 
-import AppLayout from '../components/AppLayout'
 import { getApiErrorMessage } from '../lib/api-error'
-import { CHART_COLORS, CHART_TOOLTIP_STYLE } from '../lib/chart-theme'
+import { CHART_COLORS, CHART_GRID_STROKE, CHART_AXIS_TICK, CHART_TOOLTIP_STYLE, CHART_TOOLTIP_LABEL_STYLE } from '../lib/chart-theme'
 import { formatCurrency, formatDate } from '../lib/format'
 import CountUp from '../components/CountUp'
 import { categoryRows } from '../lib/report-rows'
@@ -87,7 +86,7 @@ function ReportSkeleton() {
         {[1, 2, 3, 4].map((item) => (
           <div
             key={item}
-            className="h-32 rounded-lg border border-border bg-surface p-5 animate-pulse space-y-3"
+            className="h-32 rounded-xl border border-border bg-surface p-6 animate-pulse space-y-3"
           >
             <div className="h-4 w-1/2 rounded bg-surface-2" />
             <div className="h-7 w-3/4 rounded bg-surface-2" />
@@ -98,7 +97,7 @@ function ReportSkeleton() {
         {[1, 2].map((item) => (
           <div
             key={item}
-            className="h-72 rounded-lg border border-border bg-surface p-5 animate-pulse"
+            className="h-72 rounded-xl border border-border bg-surface p-6 animate-pulse"
           >
             <div className="h-5 w-1/3 rounded bg-surface-2" />
             <div className="mt-6 h-40 rounded-md bg-surface-2" />
@@ -120,7 +119,7 @@ function ErrorState({ message, onRetry }) {
       <button
         type="button"
         onClick={onRetry}
-        className="mt-4 inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer"
+        className="mt-4 inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text hover:border-text-muted/60 transition cursor-pointer"
       >
         <RotateCcw className="w-4 h-4" aria-hidden="true" />
         Try again
@@ -141,9 +140,15 @@ function EmptyState({ title, description }) {
   )
 }
 
-function KpiCard({ label, value, hint, tone = 'default' }) {
+function KpiCard({ label, value, hint, tone = 'default', index = 0 }) {
+  const shouldReduceMotion = useReducedMotion()
   return (
-    <div className="rounded-lg border border-border bg-gradient-to-br from-surface to-surface-2/60 p-4">
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.28, delay: shouldReduceMotion ? 0 : index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-xl border border-border bg-surface p-4"
+    >
       <p className="text-xs uppercase tracking-wide text-text-muted">{label}</p>
       <p
         className={`mt-1 text-lg font-semibold tabular-nums ${
@@ -153,7 +158,7 @@ function KpiCard({ label, value, hint, tone = 'default' }) {
         {value}
       </p>
       {hint && <p className="mt-1 text-xs text-text-muted">{hint}</p>}
-    </div>
+    </motion.div>
   )
 }
 
@@ -175,6 +180,7 @@ function IncomeVsExpenseChart({ data, currency }) {
 
 
 function IncomeVsExpenseRecharts({ data, currency }) {
+  const shouldReduceMotion = useReducedMotion()
   const points = data.items
     .filter((item) => item.currency === currency)
     .map((item) => ({
@@ -190,19 +196,20 @@ function IncomeVsExpenseRecharts({ data, currency }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#2a2e37" />
-        <XAxis dataKey="period" tick={{ fill: '#9aa3b2', fontSize: 11 }} />
-        <YAxis tick={{ fill: '#9aa3b2', fontSize: 11 }} />
-        <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
+        <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_STROKE} />
+        <XAxis dataKey="period" tick={CHART_AXIS_TICK} />
+        <YAxis tick={CHART_AXIS_TICK} />
+        <Tooltip contentStyle={CHART_TOOLTIP_STYLE} labelStyle={CHART_TOOLTIP_LABEL_STYLE} cursor={{ fill: 'rgba(168, 90, 122, 0.06)' }} />
         <Legend />
-        <Bar dataKey="income" name="Income" fill="#2b6cff" radius={[4, 4, 0, 0]} />
-        <Bar dataKey="expenses" name="Expenses" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="income" name="Income" fill="#1A7A60" radius={[4, 4, 0, 0]} isAnimationActive={!shouldReduceMotion} animationDuration={900} />
+        <Bar dataKey="expenses" name="Expenses" fill="#B84A6A" radius={[4, 4, 0, 0]} isAnimationActive={!shouldReduceMotion} animationDuration={900} />
       </BarChart>
     </ResponsiveContainer>
   )
 }
 
 function CategoryChart({ items }) {
+  const shouldReduceMotion = useReducedMotion()
   if (!items || items.length === 0) {
     return <EmptyState title="No expense categories" description="Add expenses to see a category breakdown." />
   }
@@ -217,19 +224,14 @@ function CategoryChart({ items }) {
             innerRadius="55%"
             outerRadius="90%"
             paddingAngle={2}
+            isAnimationActive={!shouldReduceMotion}
+            animationDuration={900}
           >
             {items.map((entry, index) => (
               <Cell key={entry.key} fill={CHART_COLORS[index % CHART_COLORS.length]} />
             ))}
           </Pie>
-          <Tooltip
-            contentStyle={{
-              background: '#1a1d23',
-              border: '1px solid #2a2e37',
-              borderRadius: 8,
-              color: '#e6e9ef',
-            }}
-          />
+          <Tooltip contentStyle={CHART_TOOLTIP_STYLE} labelStyle={CHART_TOOLTIP_LABEL_STYLE} />
           <Legend />
         </PieChart>
       </ResponsiveContainer>
@@ -238,6 +240,7 @@ function CategoryChart({ items }) {
 }
 
 function MonthlyChart({ items, currency }) {
+  const shouldReduceMotion = useReducedMotion()
   if (!items || items.length === 0) {
     return <EmptyState title="No monthly data" description="There is no data in this range to chart." />
   }
@@ -258,38 +261,37 @@ function MonthlyChart({ items, currency }) {
     <div className="h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#2a2e37" />
-          <XAxis dataKey="period" tick={{ fill: '#9aa3b2', fontSize: 11 }} />
-          <YAxis tick={{ fill: '#9aa3b2', fontSize: 11 }} />
-          <Tooltip
-            contentStyle={{
-              background: '#1a1d23',
-              border: '1px solid #2a2e37',
-              borderRadius: 8,
-              color: '#e6e9ef',
-            }}
-          />
+          <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_STROKE} />
+          <XAxis dataKey="period" tick={CHART_AXIS_TICK} />
+          <YAxis tick={CHART_AXIS_TICK} />
+          <Tooltip contentStyle={CHART_TOOLTIP_STYLE} labelStyle={CHART_TOOLTIP_LABEL_STYLE} cursor={{ fill: 'rgba(168, 90, 122, 0.06)' }} />
           <Legend />
-          <Bar dataKey="income" name="Income" fill="#2b6cff" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="expenses" name="Expenses" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="income" name="Income" fill="#1A7A60" radius={[4, 4, 0, 0]} isAnimationActive={!shouldReduceMotion} animationDuration={900} />
+          <Bar dataKey="expenses" name="Expenses" fill="#B84A6A" radius={[4, 4, 0, 0]} isAnimationActive={!shouldReduceMotion} animationDuration={900} />
         </BarChart>
       </ResponsiveContainer>
     </div>
   )
 }
 
-function ReportCard({ title, description, children, actions }) {
+function ReportCard({ title, description, children, actions, index = 0 }) {
+  const shouldReduceMotion = useReducedMotion()
   return (
-    <section className="rounded-xl border border-border bg-surface p-5">
+    <motion.section
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.3, delay: shouldReduceMotion ? 0 : 0.06 + index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+      className="min-w-0 rounded-xl border border-border bg-surface p-6"
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold">{title}</h2>
+          <h2 className="font-display text-lg font-semibold">{title}</h2>
           <p className="mt-1 text-sm text-text-muted">{description}</p>
         </div>
         {actions}
       </div>
       <div className="mt-4">{children}</div>
-    </section>
+    </motion.section>
   )
 }
 
@@ -299,7 +301,7 @@ function ExportButton({ label, onClick, loading }) {
       type="button"
       onClick={onClick}
       disabled={loading}
-      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-2 px-3 py-1.5 text-xs font-medium text-text hover:border-text-muted/60 transition disabled:opacity-60 cursor-pointer"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-xs font-medium text-text hover:border-text-muted/60 transition disabled:opacity-60 cursor-pointer"
     >
       {loading ? (
         <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
@@ -408,20 +410,20 @@ export default function Reports() {
 
   if (loading) {
     return (
-      <AppLayout>
+      <>
         <PageHeader />
         <ReportSkeleton />
-      </AppLayout>
+      </>
     )
   }
 
   return (
-    <AppLayout>
+    <>
       <PageHeader />
 
       <section
         aria-label="Report filters"
-        className="mt-6 flex flex-wrap items-end justify-between gap-3 rounded-lg border border-border bg-surface p-3.5"
+        className="mt-6 flex flex-wrap items-end justify-between gap-3 rounded-xl border border-border bg-surface p-3.5"
       >
         <div className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1 text-xs text-text-muted">
@@ -474,7 +476,7 @@ export default function Reports() {
                 setStartDate(range.start)
                 setEndDate(range.end)
               }}
-              className="rounded-md border border-border bg-surface-2 px-3 py-2 text-xs font-medium text-text-muted hover:text-text hover:border-text-muted/60 transition cursor-pointer"
+              className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs font-medium text-text-muted hover:text-text hover:border-text-muted/60 transition cursor-pointer"
             >
               {preset.label}
             </button>
@@ -482,11 +484,14 @@ export default function Reports() {
         </div>
       </section>
 
-      {notice && (
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          role={notice.tone === 'error' ? 'alert' : 'status'}
+      <AnimatePresence>
+        {notice && (
+          <motion.div
+            key="notice"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+            role={notice.tone === 'error' ? 'alert' : 'status'}
           className={`mt-4 flex items-center gap-2 rounded-md border px-3.5 py-2.5 text-sm ${
             notice.tone === 'error'
               ? 'border-danger/40 bg-danger/10 text-danger'
@@ -500,7 +505,8 @@ export default function Reports() {
           )}
           {notice.message}
         </motion.div>
-      )}
+        )}
+      </AnimatePresence>
 
       {error && <ErrorState message={error} onRetry={() => setRefreshKey((key) => key + 1)} />}
 
@@ -508,6 +514,7 @@ export default function Reports() {
         <>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <KpiCard
+              index={0}
               label="Income"
               value={summary ? formatCurrency(
                 summary.totals
@@ -518,6 +525,7 @@ export default function Reports() {
               hint="Selected period"
             />
             <KpiCard
+              index={1}
               label="Expenses"
               value={summary ? formatCurrency(
                 summary.totals
@@ -528,6 +536,7 @@ export default function Reports() {
               hint="Selected period"
             />
             <KpiCard
+              index={2}
               label="Net"
               value={summary ? formatCurrency(
                 summary.totals
@@ -539,6 +548,7 @@ export default function Reports() {
               tone="danger"
             />
             <KpiCard
+              index={3}
               label="Currencies"
               value={String(allCurrencies.length)}
               hint="Separate per currency"
@@ -547,6 +557,7 @@ export default function Reports() {
 
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <ReportCard
+              index={0}
               title="Income vs Expenses"
               description="Monthly totals for the selected period."
               actions={
@@ -561,6 +572,7 @@ export default function Reports() {
             </ReportCard>
 
             <ReportCard
+              index={1}
               title="Category Breakdown"
               description="Expenses by category, percentages within each currency."
               actions={
@@ -577,6 +589,7 @@ export default function Reports() {
 
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <ReportCard
+              index={2}
               title="Monthly Summary"
               description="Income, expenses and net per month."
               actions={
@@ -591,6 +604,7 @@ export default function Reports() {
             </ReportCard>
 
             <ReportCard
+              index={3}
               title="Report Totals"
               description="Summary totals for each currency."
               actions={
@@ -641,6 +655,7 @@ export default function Reports() {
 
           <div className="mt-4">
             <ReportCard
+              index={4}
               title="Category Detail"
               description="Every category and currency in the selected period."
               actions={
@@ -696,21 +711,21 @@ export default function Reports() {
           </p>
         </>
       )}
-    </AppLayout>
+    </>
   )
 }
 
 function PageHeader() {
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+    <div role="banner" className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Reports</h1>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">Reports</h1>
         <p className="text-sm sm:text-base text-text-muted mt-1.5 max-w-xl">
           Income versus expense, category breakdowns and monthly summaries for any
           date range. Currencies are always reported separately.
         </p>
       </div>
-      <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-muted">
+      <div         className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text-muted">
         <Calendar className="w-4 h-4 text-primary" aria-hidden="true" />
         Date and currency filters apply to every report.
       </div>

@@ -32,8 +32,12 @@ export default function ConfirmDialog({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-text/30 backdrop-blur-sm p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.15, ease: 'easeOut' }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !submitting) onClose()
       }}
@@ -46,8 +50,9 @@ export default function ConfirmDialog({
         aria-describedby="confirm-dialog-description"
         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 8 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
-        className="w-full max-w-sm rounded-lg border border-border bg-surface p-6 shadow-2xl shadow-black/40"
+        className="w-full max-w-sm rounded-2xl border border-border bg-surface p-6 shadow-md"
       >
         <div className="w-10 h-10 rounded-md bg-danger/10 text-danger flex items-center justify-center">
           <Trash2 className="w-5 h-5" aria-hidden="true" />
@@ -86,7 +91,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={handleConfirm}
             disabled={submitting}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-danger hover:bg-danger/90 px-4 py-2.5 text-sm font-semibold text-white transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-danger hover:bg-danger/90 px-4 py-2.5 text-sm font-semibold text-white transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {submitting ? (
               <>
@@ -99,6 +104,6 @@ export default function ConfirmDialog({
           </button>
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   )
 }

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
@@ -36,7 +36,9 @@ describe('ConfirmDialog accessibility', () => {
     expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus()
 
     await user.keyboard('{Escape}')
-    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    )
     expect(trigger).toHaveFocus()
   })
 

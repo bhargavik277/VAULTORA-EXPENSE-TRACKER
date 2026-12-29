@@ -265,6 +265,6 @@ describe('Reports page', () => {
     await screen.findByText('Income vs Expenses')
     const header = screen.getByRole('banner')
     expect(header).toBeInTheDocument()
-    expect(within(header).getByRole('link', { name: /reports/i })).toBeInTheDocument()
+    expect(within(header).getByRole('heading', { name: /reports/i })).toBeInTheDocument()
   })
 })
