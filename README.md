@@ -84,7 +84,7 @@ Currencies are reported separately and never combined.
 
 ## Application screenshots
 
-Screenshots were captured from the local application using a test account.
+Screenshots were captured from the application using a test account.
 
 ### Dashboard
 
@@ -228,7 +228,7 @@ All routes are prefixed with `/api/v1`. Routes marked **auth** require
 
 - Python 3.11 or newer.
 - Node.js 20.19 or newer (or 22.12+) with npm, as required by Vite 8.
-- PostgreSQL 14 or newer, running locally.
+- PostgreSQL 14 or newer.
 - Git.
 
 ## Local installation and setup
@@ -426,7 +426,7 @@ overflow and no console errors on all five application pages.
 - **Client token handling:** the token is kept in `localStorage` and sent in the
   `Authorization` header. On any `401` response, the client clears it and signs the
   user out. Because tokens are stored in `localStorage`, a strict Content Security
-  Policy is recommended if the app is ever hosted.
+  Policy is recommended.
 - **Exact money values:** amounts use `Decimal` in the database and backend
   calculations.
 - **CSV exports:** exports are generated on the server from the authenticated user's
@@ -449,13 +449,15 @@ overflow and no console errors on all five application pages.
 
 **Current limitations:**
 
-- Runs locally only. The project is not deployed or hosted.
 - Access tokens last 15 minutes with no refresh token, so users sign in again after
   expiry.
 - There is no password reset, email verification, or multi-factor login.
 - CSV export is available for reports only, not for the transactions table.
 - The interface and currency list support INR and USD only.
-- There is no dark theme.
+
+**Future enhancements:**
+
+- Optional user-selectable dark theme.
 
 **Repository note:** QA screenshots, scripts, and JSON reports used during development
 are excluded from version control by `.gitignore`. The `screenshots/` folder holds the
