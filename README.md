@@ -4,6 +4,14 @@ Vaultora is a full-stack personal finance web application built with React and F
 Users can record income and expenses, set monthly budgets, and review reports in a
 responsive dashboard. It was developed as a CODTECH internship project.
 
+## Internship Information
+
+- **Intern ID:** CIS1077
+- **Full Name:** Bhargavi Keche
+- **No. of Weeks:** 4 Weeks
+- **Project Name:** Vaultora – Expense Tracker
+- **Project Scope:** A full-stack personal finance management application for tracking income, expenses, budgets, transactions, and financial analytics, with authentication, category management, reporting, and CSV exports.
+
 ## Project overview
 
 Vaultora gives each user a private workspace for their finances:
